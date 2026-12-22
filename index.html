@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taberna GM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#ebe8e1; --ink-2:#a19c92; --paper:#0b0b0b; --card:#161616;
+    --rule:#2c2c2c; --red:#f5c518; --red-dk:#ffe066; --bar:#000;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font:400 18px/1.65 "Source Serif 4",Georgia,serif}
+  a{color:var(--red)} a:hover{color:var(--red-dk)}
+
+  .top{background:var(--bar);border-bottom:4px solid var(--red)}
+  html{color-scheme:dark}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
+  .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
+  .brand{display:flex;align-items:flex-end;gap:14px}
+  .brand img{width:100px;height:111px;image-rendering:pixelated;display:block;margin:-6px 0 -14px}
+  .top .wrap{align-items:flex-end}
+  .top nav{padding-bottom:8px}
+  .logo{position:relative;gap:0!important;align-items:center!important;background:#000;padding:8px 16px 9px!important;margin:0 4px 14px 22px;box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff}
+  .logo .tail{position:absolute;left:-20px;bottom:4px;z-index:3}
+  .logo b,.logo span{font:700 30px/1 Silkscreen,monospace;letter-spacing:.02em;position:relative;z-index:2}
+  .logo b{color:#fff}
+  .logo span{color:var(--red);margin-left:.45em}
+  .flag{display:inline-block;vertical-align:middle;margin:0 .3em 0 .35em;border-radius:2px}
+  .lang{font:600 .45em "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--ink-2);vertical-align:middle}
+  .top nav .flag{width:18px;height:12px;margin:-2px 0 0 6px}
+  .top nav .flag+.flag{margin-left:3px}
+  .top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;row-gap:10px}
+  .top nav a{font:500 15px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf;text-decoration:none;margin-left:22px}
+  .top nav a:hover,.top nav a.on{color:#fff;border-bottom:2px solid var(--red)}
+  .wrap{max-width:1040px;margin:0 auto}
+
+  main .wrap{padding:28px 20px 60px}
+  .view{display:none} .view.on{display:block}
+
+  h1,h2,h3{font-family:Oswald,sans-serif;font-weight:700;line-height:1.15;letter-spacing:.01em}
+  .kicker{font:600 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+  .sec-title{font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 20px}
+
+  .intro{border-left:4px solid var(--red);padding:2px 0 2px 18px;margin:6px 0 34px;max-width:680px;color:var(--ink-2);font-style:italic}
+  .post+.post{margin-top:20px}
+  .list .post{margin-bottom:0}
+  .post{display:grid;grid-template-columns:278px 1fr;gap:26px;background:var(--card);border:1px solid var(--rule);padding:20px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+  .post:hover{box-shadow:6px 6px 0 var(--red)}
+  .post h2{font-size:34px;margin:8px 0 10px;color:var(--ink)}
+  .post p{margin:0 0 12px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;background:#2e2e2e;color:#fff;padding:5px 7px}
+  .tag.r{background:var(--red);color:#000}
+  .tag.br{background:#009c3b;color:#fff}
+  .tag.mod{background:#c8102e;color:#fff}
+  .tag.beta{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+  .kicker .tag{margin-left:8px;vertical-align:middle}
+  .soon{margin-top:26px;border:2px dashed var(--rule);padding:18px;text-align:center;color:#6f6b63;font:500 15px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+
+  .ds{background:#232323;border:1px solid #333;padding:10px;border-radius:6px;display:flex;flex-direction:column;gap:6px}
+  .ds i{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#3a3a3a 0 8px,#353535 8px 16px);color:#9a9a9a;font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-style:normal}
+  .ds img{width:100%;aspect-ratio:4/3;object-fit:cover;image-rendering:pixelated;display:block}
+  .ds img.full{aspect-ratio:auto;height:auto;width:256px;max-width:100%;margin:0 auto}
+
+  .crumbs{font:500 13px "IBM Plex Mono",monospace;color:var(--ink-2);margin-bottom:14px}
+  .crumbs a{color:var(--ink-2)}
+  .art-head h1{font-size:54px;margin:6px 0 4px}
+  .art-head .sub{color:var(--ink-2);font-style:italic;margin:0 0 26px}
+  .art{display:grid;grid-template-columns:1fr 310px;gap:40px;align-items:start}
+  .body p{margin:0 0 18px}
+  .body h2{font-size:28px;margin:38px 0 12px;padding-top:14px;border-top:1px solid var(--rule)}
+  .body h2:first-child{border-top:0;margin-top:0;padding-top:0}
+  .body ul{padding-left:22px;margin:0 0 18px} .body li{margin:4px 0}
+  .shot{float:right;width:278px;margin:4px 0 14px 22px}
+  .shot.l{float:left;margin:4px 22px 14px 0}
+  .shot figcaption{font:400 13px/1.4 "IBM Plex Mono",monospace;color:var(--ink-2);margin-top:6px}
+  .clear{clear:both}
+
+  .infobox{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--red);position:sticky;top:16px}
+  .infobox .cover{padding:14px}
+  .infobox dl{margin:0;padding:4px 16px 14px;font-size:15px}
+  .infobox dt{font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);margin-top:12px}
+  .infobox dd{margin:2px 0 0}
+  .btn{display:block;margin:0 16px 16px;text-align:center;background:var(--red);color:#000;text-decoration:none;font:700 17px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:14px;border:0;cursor:pointer;width:calc(100% - 32px)}
+  .btn:hover{background:#ffe066;color:#000}
+  .btn.soon-btn,.btn.soon-btn:hover{background:#2e2e2e;color:#8a857c;cursor:default}
+
+  .log{border-left:2px solid var(--ink);margin:0 0 18px;padding-left:18px}
+  .log .v{font:700 20px Oswald,sans-serif;margin:16px 0 4px}
+  .log .v:first-child{margin-top:0}
+  .log .v small{font:400 13px "IBM Plex Mono",monospace;color:var(--ink-2);margin-left:8px}
+  .log ul{margin:0 0 8px}
+  .wip{background:#1c1c1c;padding:14px 18px;border-left:4px solid var(--red)}
+  .wip b{font-family:Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+
+  .how{counter-reset:p;list-style:none;padding:0!important}
+  .how li{counter-increment:p;position:relative;padding-left:40px;margin:10px 0!important}
+  .how li::before{content:counter(p);position:absolute;left:0;top:2px;width:26px;height:26px;background:var(--red);color:#000;font:700 15px/26px Oswald,sans-serif;text-align:center}
+  code{font:400 15px "IBM Plex Mono",monospace;background:#262626;padding:1px 5px}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+  .modal.on{display:flex}
+  .modal div{background:var(--card);max-width:420px;padding:24px;border-top:6px solid var(--red)}
+  .modal h3{margin:0 0 8px;font-size:24px}
+  .modal button{margin-top:14px;background:var(--red);color:#000;border:0;padding:10px 16px;font:600 14px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+
+  footer{background:var(--bar);color:#7d7d7d;font:400 13px "IBM Plex Mono",monospace;border-top:4px solid var(--red)}
+  footer .wrap{padding:18px 20px}
+
+  @media (max-width:820px){
+    .post{grid-template-columns:1fr}
+    .art{grid-template-columns:1fr}
+    .infobox{position:static;order:-1}
+    .art-head h1{font-size:40px}
+    .shot,.shot.l{float:none;width:100%;max-width:320px;margin:6px auto 16px}
+    .top nav a{margin-left:14px}
+  }
+  .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 34px}
+  .feat{position:relative;overflow:hidden;border-radius:14px;background:#262626;border:1px solid #3a3a3a;padding:12px;display:flex;flex-direction:column;gap:12px;isolation:isolate;transition:transform .15s,box-shadow .15s}
+  .feat:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--red)}
+  .feat>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:8px;image-rendering:pixelated;display:block}
+  .feat-box{flex:1;background:#333;border:1px solid #444;border-radius:12px;padding:14px;text-align:center}
+  .feat h3{font:600 17px/1.3 Oswald,sans-serif;letter-spacing:.02em;margin:10px 0 0;color:#fff}
+  .pill{display:inline-block;background:#fff;color:#000;font:700 11px/1 "IBM Plex Mono",monospace;padding:5px 10px;border-radius:99px;letter-spacing:.08em}
+  .feat-main{position:absolute;inset:0;z-index:1}
+  .feat-lang{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:6px}
+  .feat-lang a{display:flex;align-items:center;gap:6px;font:700 11px/1 "IBM Plex Mono",monospace;color:#fff;text-decoration:none;padding:7px 9px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid #555}
+  .feat-lang a:first-child{background:#c8102e;border-color:#c8102e}
+  .feat-lang a:hover{border-color:var(--red);color:#fff}
+  @media (max-width:820px){.feats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="#home" class="home-sprite" aria-label="Home"><img src="sprite.png" alt=""></a><a class="logo" href="#home"><svg class="tail" viewBox="0 0 5 6" width="20" height="24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#fff"/><rect x="3" y="1" width="1" height="1" fill="#fff"/><rect x="4" y="1" width="1" height="1" fill="#000"/><rect x="2" y="2" width="1" height="1" fill="#fff"/><rect x="3" y="2" width="1" height="1" fill="#000"/><rect x="4" y="2" width="1" height="1" fill="#000"/><rect x="1" y="3" width="1" height="1" fill="#fff"/><rect x="2" y="3" width="1" height="1" fill="#000"/><rect x="3" y="3" width="1" height="1" fill="#000"/><rect x="4" y="3" width="1" height="1" fill="#000"/><rect x="0" y="4" width="1" height="1" fill="#fff"/><rect x="1" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#fff"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="4" y="4" width="1" height="1" fill="#000"/><rect x="4" y="5" width="1" height="1" fill="#fff"/></svg><b>TABERNA</b><span>GM</span></a></div>
+    <nav>
+      <a href="#hackroms-br" data-nav="hackroms-br">Hackroms<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg></a>
+      <a href="#en-hacks" data-nav="en-hacks">Romhacks<svg class="flag" viewBox="0 0 60 30" width="22" height="11" role="img" aria-label="Reino Unido"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><svg class="flag" viewBox="0 0 19 10" width="22" height="12" role="img" aria-label="Estados Unidos"><rect width="19" height="10" fill="#b22234"/><path d="M0,1.15h19M0,2.7h19M0,4.23h19M0,5.77h19M0,7.3h19M0,8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg></a>
+      <a href="#traducoes" data-nav="traducoes">Traduções<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <section class="view" id="v-home">
+    <p class="intro">Personal projects, mods and romhacks to <strong>improve games nobody cares about anymore</strong>.<br>This site and its projects are non-commercial. Please do not sell them.<br><br><span lang="pt-BR">Projetos pessoais, mods e romhacks para <strong>melhorar jogos que ninguém mais dá bola</strong>.<br>Este site e seus projetos não são comerciais. Por favor, não os venda.</span></p>
+
+    <h3 class="sec-title">Latest projects</h3>
+    <div class="feats">
+      <div class="feat" style="--bg:url('en-title.png')">
+        <a class="feat-main" href="#ragnarok-ds-ultra-en" aria-label="Ragnarok DS: Ultra"></a>
+        <img src="en-title.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NDS</span>
+          <h3>Ragnarok DS: Ultra – over 100 fixes, pets, a full bestiary and balance closer to the PC MMO</h3>
+        </div>
+        <div class="feat-lang"><a href="#ragnarok-ds-ultra-en"><svg viewBox="0 0 19 10" width="16" height="9" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0,1.15h19M0,2.7h19M0,4.23h19M0,5.77h19M0,7.3h19M0,8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>EN-US</a><a href="#ragnarok-ds-ultra"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+      <div class="feat" style="--bg:url('sn-en-title.jpg')">
+        <a class="feat-main" href="#summon-night-twin-age-en" aria-label="Summon Night: Twin Age"></a>
+        <img src="sn-en-title.jpg" alt="">
+        <div class="feat-box">
+          <span class="pill">NDS</span>
+          <h3>Summon Night: Twin Age – speed through cutscenes, and a full Brazilian Portuguese translation</h3>
+        </div>
+        <div class="feat-lang"><a href="#summon-night-twin-age-en"><svg viewBox="0 0 19 10" width="16" height="9" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0,1.15h19M0,2.7h19M0,4.23h19M0,5.77h19M0,7.3h19M0,8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>EN-US</a><a href="#summon-night-twin-age"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+      <div class="feat" style="--bg:url('ma-title-en.png')">
+        <a class="feat-main" href="#maestro-jump-in-music-en" aria-label="Maestro! Jump in Music"></a>
+        <img src="ma-title-en.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NDS</span>
+          <h3>Maestro! Jump in Music – every difficulty unlocked from the start</h3>
+        </div>
+        <div class="feat-lang"><a href="#maestro-jump-in-music-en"><svg viewBox="0 0 19 10" width="16" height="9" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0,1.15h19M0,2.7h19M0,4.23h19M0,5.77h19M0,7.3h19M0,8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>EN-US</a><a href="#maestro-jump-in-music"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+    </div>
+
+    
+
+    <h3 class="sec-title">Projects</h3>
+
+    <a class="post" href="#ragnarok-ds-ultra-en" data-cat="en">
+      <div class="ds"><img class="full" src="en-title.png" alt="Ragnarok DS: Ultra title screen"></div>
+      <div>
+        <div class="kicker">Nintendo DS · ROM hack · v1.50</div>
+        <h2>Ragnarok DS: Ultra</h2>
+        <p>Ragnarok DS reworked for people who just want to play: taverns that actually work, teleporting straight from the town menu, a full Pokédex-style bestiary and balance pulled closer to the original Ragnarok Online.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span><span class="tag beta">Beta version</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#summon-night-twin-age-en" data-cat="en">
+      <div class="ds"><img class="full" src="sn-en-title.jpg" alt="Summon Night: Twin Age title screen"></div>
+      <div>
+        <div class="kicker">Nintendo DS · Mod</div>
+        <h2>Summon Night: Twin Age (Skip Cutscenes MOD)</h2>
+        <p>The original US release of Summon Night: Twin Age with a cutscene speed-up: press R during scenes to make them go faster, L to go back to normal.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#maestro-jump-in-music-en" data-cat="en">
+      <div class="ds"><img class="full" src="ma-title-en.png" alt="Maestro! Jump in Music title screen"></div>
+      <div>
+        <div class="kicker">Nintendo DS · Mod</div>
+        <h2>Maestro! Jump in Music (Select Difficulty MOD)</h2>
+        <p>The DS rhythm game with every difficulty level unlocked right from the start.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Music / rhythm</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#ragnarok-ds-ultra" lang="pt-BR" data-cat="hack-br trad">
+      <div class="ds"><img class="full" src="ragnarok-ultra.png" alt="Tela inicial de Ragnarok DS: Ultra"></div>
+      <div>
+        <div class="kicker">Nintendo DS · ROM hack · v1.50</div>
+        <h2>Ragnarok DS: Ultra<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
+        <p>O Ragnarok de DS traduzido para o português e repensado para quem só quer jogar: tavernas que funcionam, teleporte direto do menu da cidade, bestiário completo no estilo Pokédex e o balanceamento puxado para o do Ragnarok Online original.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span><span class="tag beta">Beta version</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#summon-night-twin-age" lang="pt-BR" data-cat="hack-br trad">
+      <div class="ds"><img class="full" src="sn-title.png" alt="Tela inicial de Summon Night: Twin Age em português"></div>
+      <div>
+        <div class="kicker">Nintendo DS · Fan-tradução</div>
+        <h2>Summon Night: Twin Age<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
+        <p>O RPG de ação de 2008 da série Summon Night, traduzido por completo para o português do Brasil: diálogos, menus, HUD e gráficos com texto, além de um acelerador de cenas.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#maestro-jump-in-music" lang="pt-BR" data-cat="hack-br trad">
+      <div class="ds"><img class="full" src="ma-title-br.png" alt="Tela inicial de Maestro! Jump in Music em português"></div>
+      <div>
+        <div class="kicker">Nintendo DS · Fan-tradução</div>
+        <h2>Maestro! Jump in Music<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
+        <p>O jogo musical de DS adaptado do português de Portugal para o português do Brasil, com todas as dificuldades liberadas desde o começo.</p>
+        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">Música / ritmo</span></div>
+      </div>
+    </a>
+
+    <a class="post" href="#pokemon-yellow-nes" lang="pt-BR" data-cat="trad">
+      <div class="ds"><img class="full" src="py-title.png" alt="Tela inicial de Pokémon Yellow para NES em português"></div>
+      <div>
+        <div class="kicker">NES · Fan-tradução · v3</div>
+        <h2>Pokémon Yellow (NES)<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
+        <p>O port não oficial de Pokémon Yellow para NES traduzido para o português do Brasil: diálogos, descrições, Pokédex, menus e telas de status.</p>
+        <div class="tags"><span class="tag br">PT-BR</span><span class="tag">RPG</span></div>
+      </div>
+    </a>
+
+    <div class="soon">More projects coming soon</div>
+  </section>
+
+  <section class="view" id="v-hackroms-br" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / Hackroms</div>
+    <h3 class="sec-title">Hackroms (PT-BR)</h3>
+    <div class="list" data-list="hack-br"></div>
+  </section>
+
+  <section class="view" id="v-en-hacks">
+    <div class="crumbs"><a href="#home">Home</a> / Romhacks</div>
+    <h3 class="sec-title">Romhacks (English)</h3>
+    <div class="list" data-list="en"></div>
+  </section>
+
+  <section class="view" id="v-traducoes" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / Traduções</div>
+    <h3 class="sec-title">Traduções (PT-BR)</h3>
+    <div class="list" data-list="trad"></div>
+  </section>
+
+  <section class="view" id="v-ragnarok-ds-ultra" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Ragnarok DS: Ultra</div>
+    <div class="art-head">
+      <div class="kicker">ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Ragnarok DS: Ultra<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
+      <p class="sub">Uma versão traduzida, corrigida e rebalanceada de Ragnarok DS, de 2008.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>Sobre o hack</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="print-menu-cidade.png" alt="Menu da cidade de Prontera"></div><figcaption>Menu da cidade, já com o Teleporte.</figcaption></figure>
+        <p>Ragnarok DS é a adaptação para o Nintendo DS do MMORPG coreano Ragnarok Online: um RPG de ação para um jogador, controlado quase todo pela tela de toque, com as classes, os monstros e as cidades do jogo de PC.</p>
+        <p>A ideia do jogo é boa, mas a versão original é extremamente fraca. Ragnarok DS Ultra é uma carta de amor de um fã para outros fãs da franquia, com mais de 100 melhorias até agora, desde grandes até pequenos detalhes.</p>
+        <p>Ragnarok Ultra deixa você criar seu personagem do zero igual na versão de MMO, adiciona NPCs nas cidades como Criador de Pets, Cirurgiã, Estilista, e muito mais! O jogo foi todo rebalanceado para que as classes no geral possam ser mais bem aproveitadas.</p>
+        <p>Exemplos são: Cavaleiro agora usa Peco-Peco, Sniper tem falcão que funciona com build de auto-ataque, Mercadores/Ferreiros têm o carrinho agora.</p>
+        <p>Os itens no geral também foram balanceados, e músicas originais dos jogos foram adicionadas (até em cidades que apenas repetiam a música de Prontera), sem contar uma grande ajuda que o jogo fornece, que é o Bestiário. O Bestiário mostra onde e com qual porcentagem cada monstro (que você já viu) pode dropar cada coisa.</p>
+        <p>Outra grande mudança é o item <strong>ASA DE BORBOLETA DOURADA (Infinita)</strong>, que permite teleportar para qualquer lugar do jogo que você já tenha visitado antes por um valor em zenys.</p>
+        <p>O objetivo aqui é simplesmente melhorar a experiência de um jogo extremamente medíocre, tornando ele muito mais divertido e muito mais parecido com o MMO de PC.</p>
+        <div class="clear"></div>
+
+        <h2>O que muda</h2>
+        <figure class="shot l"><div class="ds"><img class="full" src="print-taverna.png" alt="Interior da Taverna de Prontera"></div><figcaption>A Taverna de Prontera.</figcaption></figure>
+        <ul>
+          <li><strong>Tradução para PT-BR</strong>, textos e imagens, com botões e textos centralizados onde faz sentido.</li>
+          <li><strong>Bestiário estilo Pokédex</strong> pelo START: sprite, elemento, descrição e locais de cada monstro, 100% touch. Monstros ainda não derrotados aparecem como silhueta.</li>
+          <li><strong>Tavernas consertadas:</strong> qualquer dono entrega e recebe qualquer missão, as missões concluídas são reconhecidas na hora e não dá para pegar uma que já está em andamento.</li>
+          <li><strong>Pets:</strong> o Criador de Pets, na loja de itens de toda cidade, vende ovos com 12 pets diferentes, que seguem o grupo e dão bônus a cada abate.</li>
+          <li><strong>Missões mais claras:</strong> a tela secundária mostra onde está quem pediu, onde é a missão e qual monstro dropa cada item.</li>
+          <li><strong>Salvamento automático</strong> no Backup ao concluir missões e etapas da história, e logo no começo de um jogo novo.</li>
+          <li><strong>Menu da cidade mais útil:</strong> Teleporte (200z) com a lista da Asa de Borboleta, Sede do Clã em todas as cidades e Estilista e Barbearia que não te expulsam da loja.</li>
+          <li><strong>DES como no RO:</strong> reduz o tempo de conjuração e de recarga das skills. 20 é a velocidade normal; acima disso fica mais rápido, abaixo, mais lento.</li>
+          <li><strong>Novas mudanças de classe:</strong> Shaman pela NPC Lulu no Clã dos Noviços e diálogo próprio para Cavaleiros virarem Dark Knight.</li>
+          <li><strong>Balanceamento:</strong> +25% de EXP de classe, cartas com a chance de drop original e Carta Bongun ajustada para 10%.</li>
+          <li>Opção <strong>Ajuda</strong> no menu, explicando cada atributo e listando tudo o que mudou no jogo.</li>
+          <li>Câmera com <strong>4º nível de zoom</strong>.</li>
+        </ul>
+        <div class="clear"></div>
+
+        <h2 id="como-jogar">Como jogar</h2>
+        <p>O hack é distribuído como um <strong>patch</strong>, não como ROM. Você precisa ter a sua própria cópia da ROM original de Ragnarok DS (versão americana).</p>
+        <p><strong>ROM necessária:</strong> <code>Ragnarok DS (USA).nds</code>, a versão americana lançada pela XSEED.</p>
+        <ol class="how">
+          <li>Baixe o patch, em <code>.xdelta</code> ou <code>.bps</code>, no botão ao lado.</li>
+          <li>Abra o <a href="https://www.romhacking.net/patch/" rel="noopener">patcher on-line do Romhacking.net</a>, ou o Delta Patcher para o .xdelta.</li>
+          <li>Escolha a ROM original e o patch, e gere a ROM do Ultra.</li>
+          <li>Jogue no emulador de DS de sua preferência (melonDS, DeSmuME, DraStic no celular) ou no próprio Nintendo DS, usando um flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="ragnarok-ultra.png" alt="Tela inicial de Ragnarok DS: Ultra"></div></div>
+        <dl>
+          <dt>Jogo original</dt><dd>Ragnarok DS (2008)</dd>
+          <dt>Plataforma</dt><dd>Nintendo DS</dd>
+          <dt>Versão atual</dt><dd>v1.50</dd>
+          <dt>Idioma</dt><dd>Português (BR)</dd>
+          <dt>Autor</dt><dd>GM</dd>
+        </dl>
+        <button class="btn soon-btn" type="button" disabled>Em breve</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-ragnarok-ds-ultra-en">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Ragnarok DS: Ultra</div>
+    <div class="art-head">
+      <div class="kicker">ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Ragnarok DS: Ultra</h1>
+      <p class="sub">A fixed and rebalanced version of 2008's Ragnarok DS.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>About the hack</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="en-town.png" alt="Town menu in Morocc"></div><figcaption>The town menu in Morocc.</figcaption></figure>
+        <p>Ragnarok DS is the Nintendo DS take on the Korean MMORPG Ragnarok Online: a single-player action RPG played almost entirely on the touch screen, with the classes, monsters and towns of the PC game.</p>
+        <p>The idea behind the game is good, but the original release is extremely weak. Ragnarok DS Ultra is a love letter from one fan to other fans of the franchise, with over 100 improvements so far, from big changes down to the smallest details.</p>
+        <p>Ragnarok Ultra lets you create your character from scratch, just like in the MMO, and adds NPCs to the towns such as the Pet Breeder, the Surgeon, the Stylist and much more! The whole game has been rebalanced so that classes in general are worth playing.</p>
+        <p>A few examples: Knights now ride a Peco Peco, Snipers get a falcon that works with auto-attack builds, and Merchants/Blacksmiths now have their cart.</p>
+        <p>Items in general have been rebalanced too, and original music from the games has been added (even in towns that just repeated the Prontera theme), not to mention one of the game's biggest helpers, the Bestiary. It shows where each monster you've already seen can be found and the drop rate of everything it can drop.</p>
+        <p>Another big change is the <strong>GOLDEN BUTTERFLY WING (Infinite)</strong>, which lets you teleport anywhere in the game you've already visited for a fee in zeny.</p>
+        <p>The goal here is simply to improve the experience of an extremely mediocre game, making it a lot more fun and a lot closer to the PC MMO.</p>
+        <div class="clear"></div>
+
+        <h2>What's new</h2>
+        <figure class="shot l"><div class="ds"><img class="full" src="en-battle.png" alt="Battle in the Sograt Desert"></div><figcaption>Fighting in the Sograt Desert.</figcaption></figure>
+        <ul>
+          <li><strong>Pokédex-style bestiary</strong> on START: sprite, element, description and locations for every monster, fully touch-driven. Monsters you haven't defeated yet show up as silhouettes.</li>
+          <li><strong>Fixed taverns:</strong> any owner hands out and accepts any quest, finished quests are recognized right away, and you can't take a quest you're already doing.</li>
+          <li><strong>Pets:</strong> the Pet Breeder, at every town's item shop, sells eggs with 12 different pets that follow the party and give a bonus on every kill.</li>
+          <li><strong>Clearer quests:</strong> the secondary screen shows where the quest giver is, where the quest takes place and which monster drops each item.</li>
+          <li><strong>Auto-save</strong> to Backup whenever you finish a quest or a story step, and right at the start of a new game.</li>
+          <li><strong>A more useful town menu:</strong> Teleport (200z) with the Golden Butterfly Wing list, the Clan HQ in every town, and a Stylist and Barber that don't kick you out of the shop.</li>
+          <li><strong>DEX works like in RO:</strong> it cuts skill cast and cooldown times. 20 is the normal speed; above it skills get faster, below it they get slower.</li>
+          <li><strong>New class changes:</strong> become a Shaman through the NPC Lulu at the Acolyte Clan, and Knights get their own dialogue to become a Dark Knight.</li>
+          <li><strong>Balance:</strong> +25% Job EXP, original card drop rates and the Bongun Card toned down to 10%.</li>
+          <li>A <strong>Help</strong> option in the menu that explains every stat and lists everything that changed in the game.</li>
+          <li>A <strong>4th camera zoom level</strong>.</li>
+        </ul>
+        <div class="clear"></div>
+
+        <h2>How to play</h2>
+        <p>The hack is distributed as a <strong>patch</strong>, not as a ROM. You need your own copy of the original Ragnarok DS ROM (US version).</p>
+        <p><strong>Required ROM:</strong> <code>Ragnarok DS (USA).nds</code>, the US release by XSEED.</p>
+        <ol class="how">
+          <li>Download the patch, as <code>.xdelta</code> or <code>.bps</code>, with the button on the side.</li>
+          <li>Open the <a href="https://www.romhacking.net/patch/" rel="noopener">Romhacking.net online patcher</a>, or Delta Patcher for the .xdelta.</li>
+          <li>Pick the original ROM and the patch, and build the Ultra ROM.</li>
+          <li>Play it on your favorite DS emulator (melonDS, DeSmuME, DraStic on mobile) or on a real Nintendo DS with a flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="en-title.png" alt="Ragnarok DS: Ultra title screen"></div></div>
+        <dl>
+          <dt>Original game</dt><dd>Ragnarok DS (2008)</dd>
+          <dt>Platform</dt><dd>Nintendo DS</dd>
+          <dt>Current version</dt><dd>v1.50</dd>
+          <dt>Language</dt><dd>English</dd>
+          <dt>Author</dt><dd>GM</dd>
+        </dl>
+        <button class="btn soon-btn" type="button" disabled>Coming soon</button>
+      </aside>
+    </div>
+  </section>
+
+<section class="view" id="v-summon-night-twin-age-en">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Summon Night: Twin Age (Skip Cutscenes MOD)</div>
+    <div class="art-head">
+      <div class="kicker">Mod <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Summon Night: Twin Age (Skip Cutscenes MOD)</h1>
+      <p class="sub">2008's Summon Night: Twin Age, with cutscenes you can speed through.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>About the mod</h2>
+        <p>Summon Night: Twin Age is a Nintendo DS action RPG from the Summon Night series, released in the US by Atlus. You control two siblings, a human and a Kascuza, and play almost everything on the touch screen: you move, attack and use techniques by tapping.</p>
+        <p>The game has a lot of story scenes, and the original gives you no way to hurry them along. This mod keeps the US version as it is and only adds a way to get through the scenes faster.</p>
+
+        <h2>What's new</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="sn-en-battle.jpg" alt="Battle in Summon Night: Twin Age"></div><figcaption>Fighting on the first island.</figcaption></figure>
+        <ul>
+          <li><strong>Cutscene speed-up:</strong> during scenes, each press of R makes them faster (the lines advance on their own) and L brings them back to normal.</li>
+          <li><strong>Speed indicator:</strong> an Rx1, Rx2… icon in the corner of the top screen shows the current speed.</li>
+          <li>Outside of scenes, R and L work just like in the original.</li>
+        </ul>
+        <div class="clear"></div>
+
+        <h2>How to play</h2>
+        <p>The mod is distributed as a <strong>patch</strong>, not as a ROM. You need your own copy of the original Summon Night: Twin Age ROM (US version).</p>
+        <p><strong>Required ROM:</strong> <code>Summon Night - Twin Age (USA).nds</code>, the US release by Atlus. CRC32: <code>59A23213</code>.</p>
+        <ol class="how">
+          <li>Download the patch with the button on the side (<code>.bps</code>).</li>
+          <li>Open the <a href="https://www.romhacking.net/patch/" rel="noopener">Romhacking.net online patcher</a>, or Floating IPS.</li>
+          <li>Pick the original ROM and the patch, and build the modded ROM.</li>
+          <li>Play it on your favorite DS emulator (melonDS, DeSmuME, DraStic on mobile) or on a real Nintendo DS with a flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><img src="sn-en-box.jpg" alt="Summon Night: Twin Age US box art" style="width:100%;display:block"></div>
+        <dl>
+          <dt>Original game</dt><dd>Summon Night: Twin Age (2008)</dd>
+          <dt>Platform</dt><dd>Nintendo DS</dd>
+          <dt>Language</dt><dd>English</dd>
+          <dt>Author</dt><dd>GM</dd>
+        </dl>
+        <a class="btn" href="SummonNight_TwinAge_Skip_Cutscenes_Mod.bps" download>Download patch (.bps)</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-summon-night-twin-age" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Summon Night: Twin Age</div>
+    <div class="art-head">
+      <div class="kicker">Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Summon Night: Twin Age<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
+      <p class="sub">Tradução completa para o português do Brasil de Summon Night: Twin Age, de 2008.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>Sobre a tradução</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="sn-dialogo.png" alt="Diálogo do Aldo em português"></div><figcaption>Diálogo do Aldo, já em português.</figcaption></figure>
+        <p>Summon Night: Twin Age é um RPG de ação para Nintendo DS da série Summon Night, lançado nos Estados Unidos pela Atlus. Você controla dois irmãos, um humano e uma Kascuza, e joga quase tudo pela tela de toque: anda, ataca e usa técnicas tocando na tela.</p>
+        <p>O jogo nunca saiu em português. Esta fan-tradução leva a versão americana inteira para o PT-BR, não só os diálogos, para dar para jogar e entender a história sem depender do inglês.</p>
+        <div class="clear"></div>
+
+        <h2>O que muda</h2>
+        <figure class="shot l"><div class="ds"><img class="full" src="sn-batalha.png" alt="Batalha com o HUD traduzido"></div><figcaption>Batalha com RADAR e ESTADO traduzidos.</figcaption></figure>
+        <ul>
+          <li><strong>Todos os textos em PT-BR:</strong> diálogos, narrações, escolhas, avisos de item, nomes de áreas, itens, equipamentos, técnicas e descrições.</li>
+          <li><strong>Menus e HUD traduzidos</strong>, inclusive a tela de cima das batalhas (RADAR, ESTADO).</li>
+          <li><strong>Gráficos com texto refeitos em português:</strong> menu da tela inicial, escolha de personagem e de nome, teclado (Apagar, Confirmar), títulos dos capítulos, explicações das técnicas, ícones do mapa (CENA!, NOVO, LOJA), Mapa Mundi e botões de configuração.</li>
+          <li><strong>Acentos nas imagens.</strong> Nos diálogos e menus o texto fica sem acento, porque a fonte original do jogo não tem essas letras.</li>
+          <li><strong>Acelerador de cenas:</strong> durante as cenas, cada toque no R deixa mais rápido (as falas passam sozinhas) e o L volta ao normal. Um ícone Rx1, Rx2… no canto da tela de cima mostra a velocidade. Fora das cenas, o R e o L funcionam como no original.</li>
+        </ul>
+        <div class="clear"></div>
+        <div class="wip"><b>Aviso.</b> O começo do jogo foi testado no emulador, mas o resto da história ainda não foi jogado do início ao fim, então pode ter trechos para revisar. O logo do título e os créditos finais ficaram como no original.</div>
+
+        <h2>Como jogar</h2>
+        <p>A tradução é distribuída como um <strong>patch</strong>, não como ROM. Você precisa ter a sua própria cópia da ROM original de Summon Night: Twin Age (versão americana).</p>
+        <p><strong>ROM necessária:</strong> <code>Summon Night - Twin Age (USA).nds</code>, a versão americana lançada pela Atlus. CRC32: <code>59A23213</code>.</p>
+        <ol class="how">
+          <li>Baixe o patch no botão ao lado (<code>.bps</code>).</li>
+          <li>Abra o <a href="https://www.romhacking.net/patch/" rel="noopener">patcher on-line do Romhacking.net</a>, ou o Floating IPS.</li>
+          <li>Escolha a ROM original e o patch, e gere a ROM traduzida.</li>
+          <li>Jogue no emulador de DS de sua preferência (melonDS, DeSmuME, DraStic no celular) ou no próprio Nintendo DS, usando um flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="sn-title.png" alt="Tela inicial de Summon Night: Twin Age em português"></div></div>
+        <dl>
+          <dt>Jogo original</dt><dd>Summon Night: Twin Age (2008)</dd>
+          <dt>Plataforma</dt><dd>Nintendo DS</dd>
+          <dt>Versão atual</dt><dd>Completa</dd>
+          <dt>Idioma</dt><dd>Português (BR)</dd>
+          <dt>Autor</dt><dd>GM</dd>
+        </dl>
+        <a class="btn" href="SummonNight_PT-BR.bps" download>Baixar patch (.bps)</a>
+      </aside>
+    </div>
+  </section>
+
+<section class="view" id="v-maestro-jump-in-music-en">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Maestro! Jump in Music (Select Difficulty MOD)</div>
+    <div class="art-head">
+      <div class="kicker">Mod <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Maestro! Jump in Music (Select Difficulty MOD)</h1>
+      <p class="sub">Maestro! Jump in Music with every difficulty unlocked from the start.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>About the mod</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="ma-mar.jpg" alt="Underwater stage"></div><figcaption>An underwater stage.</figcaption></figure>
+        <p>Maestro! Jump in Music is a Nintendo DS rhythm game played with the stylus on the touch screen, keeping up with the beat of the songs.</p>
+        <p>In the original, the harder difficulty levels have to be unlocked first. This mod keeps the game as it is and simply lets you pick any difficulty from the very beginning.</p>
+        <div class="clear"></div>
+
+        <h2>What's new</h2>
+        <ul>
+          <li><strong>Every difficulty unlocked</strong> from the start, with nothing to unlock first.</li>
+          <li>Everything else works just like in the original.</li>
+        </ul>
+
+        <h2>How to play</h2>
+        <p>The mod is distributed as a <strong>patch</strong>, not as a ROM. You need your own copy of the original Maestro! Jump in Music ROM (European version).</p>
+        <p><strong>Required ROM:</strong> <code>Maestro! Jump in Music (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da).nds</code>, the European release. The file name may vary a little, but it has to be the European version.</p>
+        <ol class="how">
+          <li>Download the patch with the button on the side (<code>.xdelta</code>).</li>
+          <li>Open the <a href="https://www.romhacking.net/patch/" rel="noopener">Romhacking.net online patcher</a>, or Delta Patcher.</li>
+          <li>Pick the original ROM and the patch, and build the modded ROM.</li>
+          <li>Play it on your favorite DS emulator (melonDS, DeSmuME, DraStic on mobile) or on a real Nintendo DS with a flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="ma-title-en.png" alt="Maestro! Jump in Music title screen"></div></div>
+        <dl>
+          <dt>Original game</dt><dd>Maestro! Jump in Music</dd>
+          <dt>Platform</dt><dd>Nintendo DS</dd>
+          <dt>Base ROM</dt><dd>European version</dd>
+          <dt>Language</dt><dd>English</dd>
+          <dt>Author</dt><dd>GM</dd>
+        </dl>
+        <a class="btn" href="Maestro_Jump_in_Music_EN_Select_Difficulty_Mod.xdelta" download>Download patch (.xdelta)</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-maestro-jump-in-music" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Maestro! Jump in Music</div>
+    <div class="art-head">
+      <div class="kicker">Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
+      <h1>Maestro! Jump in Music<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
+      <p class="sub">Maestro! Jump in Music com os textos em português do Brasil e todas as dificuldades liberadas.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>Sobre a tradução</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="ma-mar.jpg" alt="Fase no fundo do mar"></div><figcaption>Fase no fundo do mar.</figcaption></figure>
+        <p>Maestro! Jump in Music é um jogo musical para Nintendo DS, jogado com a caneta na tela de toque, acompanhando o ritmo das músicas.</p>
+        <p>A versão europeia do jogo já tem português, mas é o português de Portugal. Esta tradução adapta os textos para o português do Brasil, para o jogo soar natural para quem joga aqui.</p>
+
+        <h2>O que muda</h2>
+        <figure class="shot l"><div class="ds"><img class="full" src="ma-inverno.jpg" alt="Fase de inverno"></div><figcaption>Fase de inverno.</figcaption></figure>
+        <ul>
+          <li><strong>Textos em PT-BR:</strong> o português de Portugal do jogo original adaptado para o português do Brasil.</li>
+          <li><strong>Todas as dificuldades liberadas</strong> desde o começo, sem precisar desbloquear nada.</li>
+        </ul>
+        <div class="clear"></div>
+
+        <h2>Como jogar</h2>
+        <p>A tradução é distribuída como um <strong>patch</strong>, não como ROM. Você precisa ter a sua própria cópia da ROM original de Maestro! Jump in Music (versão europeia).</p>
+        <p><strong>ROM necessária:</strong> <code>Maestro! Jump in Music (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da).nds</code>, a versão europeia. O nome do arquivo pode variar um pouco, mas tem que ser a europeia, que é a que tem português.</p>
+        <ol class="how">
+          <li>Baixe o patch no botão ao lado (<code>.xdelta</code>).</li>
+          <li>Abra o <a href="https://www.romhacking.net/patch/" rel="noopener">patcher on-line do Romhacking.net</a>, ou o Delta Patcher.</li>
+          <li>Escolha a ROM original e o patch, e gere a ROM traduzida.</li>
+          <li>Jogue no emulador de DS de sua preferência (melonDS, DeSmuME, DraStic no celular) ou no próprio Nintendo DS, usando um flashcard.</li>
+        </ol>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="ma-title-br.png" alt="Tela inicial de Maestro! Jump in Music em português"></div></div>
+        <dl>
+          <dt>Jogo original</dt><dd>Maestro! Jump in Music</dd>
+          <dt>Plataforma</dt><dd>Nintendo DS</dd>
+          <dt>ROM base</dt><dd>Versão europeia</dd>
+          <dt>Idioma</dt><dd>Português (BR)</dd>
+          <dt>Autor</dt><dd>GM</dd>
+        </dl>
+        <a class="btn" href="Maestro_Jump_in_Music_PT-BR.xdelta" download>Baixar patch (.xdelta)</a>
+      </aside>
+    </div>
+  </section>
+
+<section class="view" id="v-pokemon-yellow-nes" lang="pt-BR">
+    <div class="crumbs"><a href="#home">Home</a> / NES / Pokémon Yellow</div>
+    <div class="art-head">
+      <div class="kicker">Fan-tradução</div>
+      <h1>Pokémon Yellow (NES)<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
+      <p class="sub">Tradução para o português do Brasil do port não oficial de Pokémon Yellow para NES.</p>
+    </div>
+
+    <div class="art">
+      <article class="body">
+        <h2>Sobre a tradução</h2>
+        <figure class="shot"><div class="ds"><img class="full" src="py-casa.png" alt="Diálogo com a mãe em português"></div><figcaption>Diálogo com a Mãe, já em português.</figcaption></figure>
+        <p>Existe um port não oficial de Pokémon Yellow para o NES, em inglês, com os créditos "LUGIA2009, CHPEXO" na tela de título. Esta tradução leva os textos desse port para o português do Brasil.</p>
+        <p>É só uma tradução: a jogabilidade, os mapas e o resto do jogo continuam iguais ao port original.</p>
+        <div class="clear"></div>
+
+        <h2>O que é traduzido</h2>
+        <figure class="shot l"><div class="ds"><img class="full" src="py-batalha.png" alt="Batalha com o menu em português"></div><figcaption>Batalha com o menu traduzido.</figcaption></figure>
+        <ul>
+          <li><strong>Diálogos</strong> e descrições.</li>
+          <li><strong>Pokédex.</strong></li>
+          <li><strong>Menus</strong>, telas de status e selos de condição.</li>
+        </ul>
+        <p>O nome do jogo, os nomes dos golpes, dos Pokémon e dos personagens não foram traduzidos.</p>
+        <div class="clear"></div>
+        <div class="wip"><b>Estado dos testes.</b> Testado só em parte, no emulador FCEUmm. O jogo não foi jogado até o fim. Ainda não foram testados em jogo: tela da Pokédex, lojas, PC, Centro Pokémon, evolução, ginásios, final e selos de condição em batalha.</div>
+
+        <h2>ROM necessária</h2>
+        <p>A tradução só funciona com o port não oficial de Pokémon Yellow para NES, em inglês (mapper 163, Nanjing). <strong>Não serve a ROM de Game Boy / Game Boy Color</strong>, nem outra versão deste port. O nome do arquivo pode variar (ex.: <code>Pokemon - Yellow Version English.nes</code>), então confira pelos códigos:</p>
+        <ul>
+          <li>Tamanho: <code>2097168 bytes</code> (com o cabeçalho iNES de 16 bytes)</li>
+          <li>CRC32: <code>8A16FD1A</code></li>
+          <li>MD5: <code>176e0e45778ba782dd86bd2309bb6573</code></li>
+          <li>SHA-1: <code>e512f38d35704af197c4d4acf0de22b73e99de21</code></li>
+        </ul>
+
+        <h2>Como jogar</h2>
+        <p>A tradução é distribuída como um <strong>patch</strong>, não como ROM. Você precisa ter a sua própria cópia da ROM indicada acima.</p>
+        <p><strong>ROM necessária:</strong> <code>Pokemon - Yellow Version English.nes</code>, o port não oficial para NES (mapper 163). CRC32: <code>8A16FD1A</code>.</p>
+        <ol class="how">
+          <li>Baixe o patch no botão ao lado (<code>.bps</code>).</li>
+          <li>Faça uma cópia da ROM original.</li>
+          <li>Abra um aplicador de patch BPS, como o Flips (Floating IPS) ou o <a href="https://www.romhacking.net/patch/" rel="noopener">Rom Patcher JS</a>, escolha o patch e depois a ROM original.</li>
+          <li>Salve o resultado como um novo arquivo <code>.nes</code>. Se o aplicador acusar erro de checksum, a ROM não é a indicada acima. Não remova o cabeçalho.</li>
+          <li>Jogue no emulador de NES de sua preferência, como o FCEUmm (no RetroArch).</li>
+        </ol>
+        <p>CRC32 esperado da ROM traduzida: <code>C77CD1BF</code></p>
+      </article>
+
+      <aside class="infobox">
+        <div class="cover"><div class="ds"><img class="full" src="py-title.png" alt="Tela inicial de Pokémon Yellow para NES em português"></div></div>
+        <dl>
+          <dt>Jogo original</dt><dd>Pokémon Yellow (port não oficial para NES)</dd>
+          <dt>Plataforma</dt><dd>NES</dd>
+          <dt>Versão atual</dt><dd>v3</dd>
+          <dt>Idioma</dt><dd>Português (BR)</dd>
+          <dt>Autor</dt><dd>GM</dd>
+        </dl>
+        <a class="btn" href="Pokemon_Yellow_PT-BR.bps" download>Baixar patch (.bps)</a>
+      </aside>
+    </div>
+  </section>
+
+</div></main>
+
+<footer><div class="wrap">Taberna GM · Non-profit fan projects. Original games belong to their respective owners.</div></footer>
+
+<div class="modal" id="modal"><div>
+  <h3>Download coming soon</h3>
+  <p>The patch link hasn't been added yet. Check back soon!</p>
+  <button type="button" data-close>Close</button>
+</div></div>
+
+<script>
+  const views = ["home","pokemon-yellow-nes","maestro-jump-in-music-en","maestro-jump-in-music","summon-night-twin-age-en","en-hacks","hackroms-br","traducoes","summon-night-twin-age","ragnarok-ds-ultra","ragnarok-ds-ultra-en"];
+  const titles = {"home":"Taberna GM","pokemon-yellow-nes":"Pokémon Yellow (NES) (PT-BR) · Taberna GM","maestro-jump-in-music-en":"Maestro! Jump in Music (Select Difficulty MOD) · Taberna GM","maestro-jump-in-music":"Maestro! Jump in Music (PT-BR) · Taberna GM","summon-night-twin-age-en":"Summon Night: Twin Age (Skip Cutscenes MOD) · Taberna GM","en-hacks":"Romhacks · Taberna GM","hackroms-br":"Hackroms · Taberna GM","traducoes":"Traduções · Taberna GM","summon-night-twin-age":"Summon Night: Twin Age (PT-BR) · Taberna GM","ragnarok-ds-ultra":"Ragnarok DS: Ultra (PT-BR) · Taberna GM","ragnarok-ds-ultra-en":"Ragnarok DS: Ultra · Taberna GM"};
+  const cat = {"pokemon-yellow-nes":"traducoes","maestro-jump-in-music-en":"en-hacks","maestro-jump-in-music":"hackroms-br","summon-night-twin-age-en":"en-hacks","ragnarok-ds-ultra-en":"en-hacks","ragnarok-ds-ultra":"hackroms-br","summon-night-twin-age":"hackroms-br"};
+  document.querySelectorAll("[data-list]").forEach(l=>{
+    document.querySelectorAll('#v-home .post[data-cat~="'+l.dataset.list+'"]').forEach(c=>l.appendChild(c.cloneNode(true)));
+  });
+  function route(){
+    let h = location.hash.replace("#","");
+    if(h==="como-jogar"){ h="ragnarok-ds-ultra"; }
+    if(!views.includes(h)) h="home";
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+h));
+    document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===h || a.dataset.nav===cat[h]));
+    if(location.hash!=="#como-jogar") window.scrollTo(0,0);
+    document.title = titles[h];
+  }
+  window.addEventListener("hashchange", route); route();
+  const modal = document.getElementById("modal");
+  document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click", ()=>modal.classList.add("on")));
+  modal.addEventListener("click", e=>{ if(e.target===modal || e.target.dataset.close!==undefined) modal.classList.remove("on"); });
+</script>
+</body>
+</html>
