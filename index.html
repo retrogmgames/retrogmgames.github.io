@@ -160,6 +160,29 @@
   .car-btn:hover{border-color:var(--red);color:var(--red)}
   .car-btn.prev{left:-6px}.car-btn.next{right:-6px}
   @media (max-width:820px){.car .feats{grid-auto-columns:78%;-webkit-mask-image:none;mask-image:none}}
+  .layout>*{min-width:0} code{overflow-wrap:anywhere} .art>*{min-width:0}
+  @media (max-width:700px){
+    .top .wrap{flex-wrap:wrap;align-items:center;padding:10px 14px;gap:10px}
+    .brand{gap:6px;align-items:center}
+    .brand img{width:54px;height:60px;margin:0}
+    .logo{margin:0 0 0 18px!important;padding:6px 10px 7px!important}
+    .logo b,.logo span{font-size:18px}
+    .logo .tail{left:-18px;bottom:2px;width:16px;height:19px}
+    .navcol{width:100%;align-items:stretch;gap:8px}
+    .top nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;gap:16px;scrollbar-width:none}
+    .top nav a{margin-left:0;font-size:12px;letter-spacing:.06em;white-space:nowrap;flex:none}
+    main .wrap{padding:18px 14px 40px}
+    .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.4}
+    .kicker .tag{margin-left:0}
+    .art-head h1{font-size:32px}
+    .post h2{font-size:26px}
+    .post{padding:14px;gap:14px}
+    .side h2 small{display:inline;margin-left:6px}
+    .intro{font-size:16px}
+    .body{font-size:17px}
+    .car-btn{width:38px;height:38px;font-size:24px}
+    .car-btn.prev{left:2px}.car-btn.next{right:2px}
+  }
 </style>
 </head>
 <body>
@@ -927,7 +950,7 @@
           <li>Salve o resultado como um novo arquivo <code>.nes</code>. Se o aplicador acusar erro de checksum, a ROM não é a indicada acima. Não remova o cabeçalho.</li>
           <li>Jogue no emulador de NES de sua preferência, como o FCEUmm (no RetroArch).</li>
         </ol>
-        <p>CRC32 esperado da ROM traduzida: <code>C77CD1BF</code></p>
+        <p>CRC32 esperado da ROM traduzida: <code>F5A26E7C</code></p>
       </article>
 
       <aside class="infobox">
@@ -935,7 +958,7 @@
         <dl>
           <dt>Jogo original</dt><dd>Pokémon Yellow (port não oficial para NES)</dd>
           <dt>Plataforma</dt><dd>NES</dd>
-          <dt>Versão atual</dt><dd>v3</dd>
+          <dt>Versão atual</dt><dd>v4</dd>
           <dt>Idioma</dt><dd>Português (BR)</dd>
           <dt>Autor</dt><dd>GM</dd>
         </dl>
