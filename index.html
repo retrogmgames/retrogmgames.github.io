@@ -743,6 +743,24 @@
   const modal = document.getElementById("modal");
   document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click", ()=>modal.classList.add("on")));
   modal.addEventListener("click", e=>{ if(e.target===modal || e.target.dataset.close!==undefined) modal.classList.remove("on"); });
+  {
+    const q=document.getElementById("q"), res=document.getElementById("qres"), none=document.getElementById("qnone"), tt=document.getElementById("qtitle");
+    const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const cards=[...document.querySelectorAll("#v-home .post")];
+    let back="home";
+    function run(){
+      const v=norm(q.value.trim());
+      if(!v){ if(location.hash==="#busca") location.hash=back; return; }
+      const words=v.split(/\s+/);
+      res.innerHTML="";
+      cards.filter(c=>{const t=norm(c.querySelector("h2").textContent); return words.every(w=>t.includes(w));}).forEach(c=>res.appendChild(c.cloneNode(true)));
+      none.hidden=res.children.length>0;
+      tt.textContent='Search · Pesquisa: "'+q.value.trim()+'"';
+      if(location.hash!=="#busca"){ back=(location.hash||"#home").slice(1); location.hash="busca"; }
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", e=>{ if(e.key==="Escape"){ q.value=""; run(); } });
+  }
 </script>
 </body>
 </html>
