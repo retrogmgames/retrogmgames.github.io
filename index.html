@@ -151,6 +151,14 @@
   .search input:focus{outline:none;border-color:var(--red)}
   .search input::placeholder{color:#8a857c}
   @media (max-width:820px){.navcol{align-items:stretch}.search input{width:100%}}
+  .car{position:relative;margin:0 0 34px}
+  .car .feats{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 4%,#000 12.5%,#000 87.5%,rgba(0,0,0,.35) 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 4%,#000 12.5%,#000 87.5%,rgba(0,0,0,.35) 96%,transparent 100%)}
+  .car .feats::-webkit-scrollbar{display:none}
+  .car .feat{scroll-snap-align:center}
+  .car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid #555;background:rgba(0,0,0,.75);color:#fff;font:700 28px/1 Oswald,sans-serif;cursor:pointer;display:grid;place-items:center}
+  .car-btn:hover{border-color:var(--red);color:var(--red)}
+  .car-btn.prev{left:-6px}.car-btn.next{right:-6px}
+  @media (max-width:820px){.car .feats{grid-auto-columns:78%;-webkit-mask-image:none;mask-image:none}}
 </style>
 </head>
 <body>
@@ -183,8 +191,18 @@
   <section class="view" id="v-home">
     <p class="intro">Personal projects, mods and romhacks to <strong>improve games nobody cares about anymore</strong>.<br>This site and its projects are non-commercial. Please do not sell them.<br><br><span lang="pt-BR">Projetos pessoais, mods e romhacks para <strong>melhorar jogos que ninguém mais dá bola</strong>.<br>Este site e seus projetos não são comerciais. Por favor, não os venda.</span></p>
 
-    <h3 class="sec-title">Latest projects</h3>
-    <div class="feats">
+    <div class="car">
+      <button class="car-btn prev" type="button" aria-label="Previous">&#8249;</button>
+      <div class="feats" id="car">
+      <div class="feat" style="--bg:url('py-title.png')">
+        <a class="feat-main" href="#pokemon-yellow-nes" aria-label="Pokémon Yellow (NES)"></a>
+        <img src="py-title.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NES</span>
+          <h3>Pokémon Yellow (NES) – the unofficial NES port, translated to Brazilian Portuguese</h3>
+        </div>
+        <div class="feat-lang"><a href="#pokemon-yellow-nes"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
       <div class="feat" style="--bg:url('en-title.png')">
         <a class="feat-main" href="#ragnarok-ds-ultra-en" aria-label="Ragnarok DS: Ultra"></a>
         <img src="en-title.png" alt="">
@@ -212,6 +230,35 @@
         </div>
         <div class="feat-lang"><a href="#maestro-jump-in-music-en"><svg viewBox="0 0 19 10" width="16" height="9" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0,1.15h19M0,2.7h19M0,4.23h19M0,5.77h19M0,7.3h19M0,8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>EN-US</a><a href="#maestro-jump-in-music"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
       </div>
+      <div class="feat" style="--bg:url('kj-title.png')">
+        <a class="feat-main" href="#pokemon-gold-nes" aria-label="Pokémon Gold (NES)"></a>
+        <img src="kj-title.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NES</span>
+          <h3>Pokémon Gold (NES) – the Chinese NES bootleg, translated to Brazilian Portuguese</h3>
+        </div>
+        <div class="feat-lang"><a href="#pokemon-gold-nes"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+      <div class="feat" style="--bg:url('ivy-title.png')">
+        <a class="feat-main" href="#ivy-the-kiwi" aria-label="Ivy the Kiwi?"></a>
+        <img src="ivy-title.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NDS</span>
+          <h3>Ivy the Kiwi? – Yuji Naka’s vine-drawing platformer, translated to Brazilian Portuguese</h3>
+        </div>
+        <div class="feat-lang"><a href="#ivy-the-kiwi"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+      <div class="feat" style="--bg:url('pp-title.png')">
+        <a class="feat-main" href="#pokemon-platinum-nes" aria-label="Pokémon Platinum (NES)"></a>
+        <img src="pp-title.png" alt="">
+        <div class="feat-box">
+          <span class="pill">NES</span>
+          <h3>Pokémon Platinum (NES) – Sinnoh in 8 bits, translated to Brazilian Portuguese</h3>
+        </div>
+        <div class="feat-lang"><a href="#pokemon-platinum-nes"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
+      </div>
+      </div>
+      <button class="car-btn next" type="button" aria-label="Next">&#8250;</button>
     </div>
 
     
@@ -947,6 +994,20 @@
     }
     q.addEventListener("input", run);
     q.addEventListener("keydown", e=>{ if(e.key==="Escape"){ q.value=""; run(); } });
+  }
+  {
+    const t=document.getElementById("car");
+    if(t){
+      const items=[...t.children];
+      for(let i=items.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [items[i],items[j]]=[items[j],items[i]]; }
+      items.forEach(c=>t.appendChild(c));
+      const step=()=>t.querySelector(".feat").getBoundingClientRect().width+18;
+      const max=()=>t.scrollWidth-t.clientWidth;
+      document.querySelector(".car-btn.prev").addEventListener("click",()=>{ if(t.scrollLeft<=4) t.scrollTo({left:max()}); else t.scrollBy({left:-step()}); });
+      document.querySelector(".car-btn.next").addEventListener("click",()=>{ if(t.scrollLeft>=max()-4) t.scrollTo({left:0}); else t.scrollBy({left:step()}); });
+      const start=()=>{ const c=t.children[2]; if(!c||!t.clientWidth) return; t.style.scrollBehavior="auto"; t.scrollLeft=c.offsetLeft+c.offsetWidth/2-t.clientWidth/2; t.style.scrollBehavior=""; };
+      requestAnimationFrame(start); window.addEventListener("load",start); window.addEventListener("hashchange",()=>{ if(!location.hash||location.hash==="#home") requestAnimationFrame(start); });
+    }
   }
 </script>
 </body>
