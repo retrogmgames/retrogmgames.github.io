@@ -133,6 +133,17 @@
   .feat-lang a:first-child{background:#c8102e;border-color:#c8102e}
   .feat-lang a:hover{border-color:var(--red);color:#fff}
   @media (max-width:820px){.feats{grid-template-columns:1fr}}
+  .layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;align-items:start}
+  .side{position:sticky;top:16px}
+  .side h2{font:700 22px/1.1 Oswald,sans-serif;margin:0 0 14px;color:#fff}
+  .side h2 small{display:block;font:400 12px "IBM Plex Mono",monospace;color:var(--ink-2);margin-top:4px}
+  .side a{display:flex;align-items:center;gap:10px;color:#ddd;text-decoration:none;font:500 15px Oswald,sans-serif;letter-spacing:.04em;padding:6px 0}
+  .side a .ic{width:32px;height:32px;border-radius:7px;background:#262626;display:grid;place-items:center;flex:none}
+  .side a:hover,.side a.on{color:#fff}
+  .side a.on .ic,.side a:hover .ic{background:var(--red);color:#000}
+  .tag.plat{background:#fff;color:#000;cursor:pointer;text-decoration:none}
+  .tag.plat:hover{background:var(--red)}
+  @media (max-width:820px){.layout{grid-template-columns:1fr;gap:16px}.side{position:static;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.side h2{width:100%;margin:0}}
 </style>
 </head>
 <body>
@@ -148,7 +159,13 @@
   </div>
 </header>
 
-<main><div class="wrap">
+<main><div class="wrap layout">
+  <aside class="side">
+    <h2>Platforms<small lang="pt-BR">Plataformas</small></h2>
+    <a href="#plat-nds" data-nav="plat-nds"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="9" rx="1.5"/><rect x="5" y="13" width="14" height="9" rx="1.5"/><rect x="8" y="4.5" width="8" height="4.5"/><rect x="8" y="15" width="8" height="4.5"/></svg></span>Nintendo DS</a>
+    <a href="#plat-nes" data-nav="plat-nes"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 10v4M4 12h4"/><circle cx="16" cy="13" r="1.2" fill="currentColor"/><circle cx="19" cy="11.5" r="1.2" fill="currentColor"/></svg></span>NES</a>
+  </aside>
+  <div class="content">
 
   <section class="view" id="v-home">
     <p class="intro">Personal projects, mods and romhacks to <strong>improve games nobody cares about anymore</strong>.<br>This site and its projects are non-commercial. Please do not sell them.<br><br><span lang="pt-BR">Projetos pessoais, mods e romhacks para <strong>melhorar jogos que ninguém mais dá bola</strong>.<br>Este site e seus projetos não são comerciais. Por favor, não os venda.</span></p>
@@ -188,73 +205,73 @@
 
     <h3 class="sec-title">Projects</h3>
 
-    <a class="post" href="#ragnarok-ds-ultra-en" data-cat="en">
+    <a class="post" href="#ragnarok-ds-ultra-en" data-cat="en nds">
       <div class="ds"><img class="full" src="en-title.png" alt="Ragnarok DS: Ultra title screen"></div>
       <div>
         <div class="kicker">Nintendo DS · ROM hack · v1.50</div>
         <h2>Ragnarok DS: Ultra</h2>
         <p>Ragnarok DS reworked for people who just want to play: taverns that actually work, teleporting straight from the town menu, a full Pokédex-style bestiary and balance pulled closer to the original Ragnarok Online.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span><span class="tag beta">Beta version</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span><span class="tag beta">Beta version</span></div>
       </div>
     </a>
 
-    <a class="post" href="#summon-night-twin-age-en" data-cat="en">
+    <a class="post" href="#summon-night-twin-age-en" data-cat="en nds">
       <div class="ds"><img class="full" src="sn-en-title.jpg" alt="Summon Night: Twin Age title screen"></div>
       <div>
         <div class="kicker">Nintendo DS · Mod</div>
         <h2>Summon Night: Twin Age (Skip Cutscenes MOD)</h2>
         <p>The original US release of Summon Night: Twin Age with a cutscene speed-up: press R during scenes to make them go faster, L to go back to normal.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Action RPG</span></div>
       </div>
     </a>
 
-    <a class="post" href="#maestro-jump-in-music-en" data-cat="en">
+    <a class="post" href="#maestro-jump-in-music-en" data-cat="en nds">
       <div class="ds"><img class="full" src="ma-title-en.png" alt="Maestro! Jump in Music title screen"></div>
       <div>
         <div class="kicker">Nintendo DS · Mod</div>
         <h2>Maestro! Jump in Music (Select Difficulty MOD)</h2>
         <p>The DS rhythm game with every difficulty level unlocked right from the start.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Music / rhythm</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag r">English</span><span class="tag">Music / rhythm</span></div>
       </div>
     </a>
 
-    <a class="post" href="#ragnarok-ds-ultra" lang="pt-BR" data-cat="hack-br trad">
+    <a class="post" href="#ragnarok-ds-ultra" lang="pt-BR" data-cat="hack-br trad nds">
       <div class="ds"><img class="full" src="ragnarok-ultra.png" alt="Tela inicial de Ragnarok DS: Ultra"></div>
       <div>
         <div class="kicker">Nintendo DS · ROM hack · v1.50</div>
         <h2>Ragnarok DS: Ultra<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
         <p>O Ragnarok de DS traduzido para o português e repensado para quem só quer jogar: tavernas que funcionam, teleporte direto do menu da cidade, bestiário completo no estilo Pokédex e o balanceamento puxado para o do Ragnarok Online original.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span><span class="tag beta">Beta version</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span><span class="tag beta">Beta version</span></div>
       </div>
     </a>
 
-    <a class="post" href="#summon-night-twin-age" lang="pt-BR" data-cat="hack-br trad">
+    <a class="post" href="#summon-night-twin-age" lang="pt-BR" data-cat="hack-br trad nds">
       <div class="ds"><img class="full" src="sn-title.png" alt="Tela inicial de Summon Night: Twin Age em português"></div>
       <div>
         <div class="kicker">Nintendo DS · Fan-tradução</div>
         <h2>Summon Night: Twin Age<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
         <p>O RPG de ação de 2008 da série Summon Night, traduzido por completo para o português do Brasil: diálogos, menus, HUD e gráficos com texto, além de um acelerador de cenas.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">RPG de ação</span></div>
       </div>
     </a>
 
-    <a class="post" href="#maestro-jump-in-music" lang="pt-BR" data-cat="hack-br trad">
+    <a class="post" href="#maestro-jump-in-music" lang="pt-BR" data-cat="hack-br trad nds">
       <div class="ds"><img class="full" src="ma-title-br.png" alt="Tela inicial de Maestro! Jump in Music em português"></div>
       <div>
         <div class="kicker">Nintendo DS · Fan-tradução</div>
         <h2>Maestro! Jump in Music<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
         <p>O jogo musical de DS adaptado do português de Portugal para o português do Brasil, com todas as dificuldades liberadas desde o começo.</p>
-        <div class="tags"><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">Música / ritmo</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nds" role="link" tabindex="0">DS</span><span class="tag mod">MOD/Romhack</span><span class="tag br">PT-BR</span><span class="tag">Música / ritmo</span></div>
       </div>
     </a>
 
-    <a class="post" href="#pokemon-yellow-nes" lang="pt-BR" data-cat="trad">
+    <a class="post" href="#pokemon-yellow-nes" lang="pt-BR" data-cat="trad nes">
       <div class="ds"><img class="full" src="py-title.png" alt="Tela inicial de Pokémon Yellow para NES em português"></div>
       <div>
         <div class="kicker">NES · Fan-tradução · v3</div>
         <h2>Pokémon Yellow (NES)<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h2>
         <p>O port não oficial de Pokémon Yellow para NES traduzido para o português do Brasil: diálogos, descrições, Pokédex, menus e telas de status.</p>
-        <div class="tags"><span class="tag br">PT-BR</span><span class="tag">RPG</span></div>
+        <div class="tags"><span class="tag plat" data-go="plat-nes" role="link" tabindex="0">NES</span><span class="tag br">PT-BR</span><span class="tag">RPG</span></div>
       </div>
     </a>
 
@@ -279,10 +296,22 @@
     <div class="list" data-list="trad"></div>
   </section>
 
+  <section class="view" id="v-plat-nds">
+    <div class="crumbs"><a href="#home">Home</a> / Nintendo DS</div>
+    <h3 class="sec-title">Nintendo DS</h3>
+    <div class="list" data-list="nds"></div>
+  </section>
+
+  <section class="view" id="v-plat-nes">
+    <div class="crumbs"><a href="#home">Home</a> / NES</div>
+    <h3 class="sec-title">NES</h3>
+    <div class="list" data-list="nes"></div>
+  </section>
+
   <section class="view" id="v-ragnarok-ds-ultra" lang="pt-BR">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Ragnarok DS: Ultra</div>
     <div class="art-head">
-      <div class="kicker">ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
       <h1>Ragnarok DS: Ultra<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
       <p class="sub">Uma versão traduzida, corrigida e rebalanceada de Ragnarok DS, de 2008.</p>
     </div>
@@ -346,7 +375,7 @@
   <section class="view" id="v-ragnarok-ds-ultra-en">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Ragnarok DS: Ultra</div>
     <div class="art-head">
-      <div class="kicker">ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> ROM hack <span class="tag beta">Beta version</span> <span class="tag mod">MOD/Romhack</span></div>
       <h1>Ragnarok DS: Ultra</h1>
       <p class="sub">A fixed and rebalanced version of 2008's Ragnarok DS.</p>
     </div>
@@ -409,7 +438,7 @@
 <section class="view" id="v-summon-night-twin-age-en">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Summon Night: Twin Age (Skip Cutscenes MOD)</div>
     <div class="art-head">
-      <div class="kicker">Mod <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> Mod <span class="tag mod">MOD/Romhack</span></div>
       <h1>Summon Night: Twin Age (Skip Cutscenes MOD)</h1>
       <p class="sub">2008's Summon Night: Twin Age, with cutscenes you can speed through.</p>
     </div>
@@ -456,7 +485,7 @@
   <section class="view" id="v-summon-night-twin-age" lang="pt-BR">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Summon Night: Twin Age</div>
     <div class="art-head">
-      <div class="kicker">Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
       <h1>Summon Night: Twin Age<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
       <p class="sub">Tradução completa para o português do Brasil de Summon Night: Twin Age, de 2008.</p>
     </div>
@@ -509,7 +538,7 @@
 <section class="view" id="v-maestro-jump-in-music-en">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Maestro! Jump in Music (Select Difficulty MOD)</div>
     <div class="art-head">
-      <div class="kicker">Mod <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> Mod <span class="tag mod">MOD/Romhack</span></div>
       <h1>Maestro! Jump in Music (Select Difficulty MOD)</h1>
       <p class="sub">Maestro! Jump in Music with every difficulty unlocked from the start.</p>
     </div>
@@ -556,7 +585,7 @@
   <section class="view" id="v-maestro-jump-in-music" lang="pt-BR">
     <div class="crumbs"><a href="#home">Home</a> / Nintendo DS / Maestro! Jump in Music</div>
     <div class="art-head">
-      <div class="kicker">Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
+      <div class="kicker"><a class="tag plat" href="#plat-nds">DS</a> Fan-tradução <span class="tag mod">MOD/Romhack</span></div>
       <h1>Maestro! Jump in Music<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
       <p class="sub">Maestro! Jump in Music com os textos em português do Brasil e todas as dificuldades liberadas.</p>
     </div>
@@ -604,7 +633,7 @@
 <section class="view" id="v-pokemon-yellow-nes" lang="pt-BR">
     <div class="crumbs"><a href="#home">Home</a> / NES / Pokémon Yellow</div>
     <div class="art-head">
-      <div class="kicker">Fan-tradução</div>
+      <div class="kicker"><a class="tag plat" href="#plat-nes">NES</a> Fan-tradução</div>
       <h1>Pokémon Yellow (NES)<svg class="flag" viewBox="0 0 20 14" width="22" height="15" role="img" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg><span class="lang">(PT-BR)</span></h1>
       <p class="sub">Tradução para o português do Brasil do port não oficial de Pokémon Yellow para NES.</p>
     </div>
@@ -664,6 +693,7 @@
     </div>
   </section>
 
+  </div>
 </div></main>
 
 <footer><div class="wrap">Taberna GM · Non-profit fan projects. Original games belong to their respective owners.</div></footer>
@@ -675,8 +705,8 @@
 </div></div>
 
 <script>
-  const views = ["home","pokemon-yellow-nes","maestro-jump-in-music-en","maestro-jump-in-music","summon-night-twin-age-en","en-hacks","hackroms-br","traducoes","summon-night-twin-age","ragnarok-ds-ultra","ragnarok-ds-ultra-en"];
-  const titles = {"home":"Taberna GM","pokemon-yellow-nes":"Pokémon Yellow (NES) (PT-BR) · Taberna GM","maestro-jump-in-music-en":"Maestro! Jump in Music (Select Difficulty MOD) · Taberna GM","maestro-jump-in-music":"Maestro! Jump in Music (PT-BR) · Taberna GM","summon-night-twin-age-en":"Summon Night: Twin Age (Skip Cutscenes MOD) · Taberna GM","en-hacks":"Romhacks · Taberna GM","hackroms-br":"Hackroms · Taberna GM","traducoes":"Traduções · Taberna GM","summon-night-twin-age":"Summon Night: Twin Age (PT-BR) · Taberna GM","ragnarok-ds-ultra":"Ragnarok DS: Ultra (PT-BR) · Taberna GM","ragnarok-ds-ultra-en":"Ragnarok DS: Ultra · Taberna GM"};
+  const views = ["home","plat-nds","plat-nes","pokemon-yellow-nes","maestro-jump-in-music-en","maestro-jump-in-music","summon-night-twin-age-en","en-hacks","hackroms-br","traducoes","summon-night-twin-age","ragnarok-ds-ultra","ragnarok-ds-ultra-en"];
+  const titles = {"home":"Taberna GM","plat-nds":"Nintendo DS · Taberna GM","plat-nes":"NES · Taberna GM","pokemon-yellow-nes":"Pokémon Yellow (NES) (PT-BR) · Taberna GM","maestro-jump-in-music-en":"Maestro! Jump in Music (Select Difficulty MOD) · Taberna GM","maestro-jump-in-music":"Maestro! Jump in Music (PT-BR) · Taberna GM","summon-night-twin-age-en":"Summon Night: Twin Age (Skip Cutscenes MOD) · Taberna GM","en-hacks":"Romhacks · Taberna GM","hackroms-br":"Hackroms · Taberna GM","traducoes":"Traduções · Taberna GM","summon-night-twin-age":"Summon Night: Twin Age (PT-BR) · Taberna GM","ragnarok-ds-ultra":"Ragnarok DS: Ultra (PT-BR) · Taberna GM","ragnarok-ds-ultra-en":"Ragnarok DS: Ultra · Taberna GM"};
   const cat = {"pokemon-yellow-nes":"traducoes","maestro-jump-in-music-en":"en-hacks","maestro-jump-in-music":"hackroms-br","summon-night-twin-age-en":"en-hacks","ragnarok-ds-ultra-en":"en-hacks","ragnarok-ds-ultra":"hackroms-br","summon-night-twin-age":"hackroms-br"};
   document.querySelectorAll("[data-list]").forEach(l=>{
     document.querySelectorAll('#v-home .post[data-cat~="'+l.dataset.list+'"]').forEach(c=>l.appendChild(c.cloneNode(true)));
@@ -690,6 +720,7 @@
     if(location.hash!=="#como-jogar") window.scrollTo(0,0);
     document.title = titles[h];
   }
+  document.addEventListener("click", e=>{ const t=e.target.closest("[data-go]"); if(t){ e.preventDefault(); e.stopPropagation(); location.hash=t.dataset.go; } }, true);
   window.addEventListener("hashchange", route); route();
   const modal = document.getElementById("modal");
   document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click", ()=>modal.classList.add("on")));
