@@ -1000,6 +1000,8 @@
     if(t){
       const items=[...t.children];
       for(let i=items.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [items[i],items[j]]=[items[j],items[i]]; }
+      const rk=items.findIndex(c=>c.querySelector('a[href="#ragnarok-ds-ultra-en"]'));
+      if(rk>-1){ const [r]=items.splice(rk,1); items.splice(Math.min(2,items.length),0,r); }
       items.forEach(c=>t.appendChild(c));
       const step=()=>t.querySelector(".feat").getBoundingClientRect().width+18;
       const max=()=>t.scrollWidth-t.clientWidth;
