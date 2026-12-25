@@ -231,9 +231,9 @@
         </div>
         <div class="feat-lang"><a href="#pokemon-yellow-nes"><svg viewBox="0 0 20 14" width="16" height="11" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.4,7 10,12.4 1.6,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.3" fill="#002776"/></svg>PT-BR</a></div>
       </div>
-      <div class="feat" style="--bg:url('en-title.png')">
-        <a class="feat-main" href="#ragnarok-ds-ultra-en" aria-label="Ragnarok DS: Ultra"></a>
-        <img src="en-title.png" alt="">
+      <div class="feat" style="--bg:url('ragnarok-ultra-v2.png')">
+        <a class="feat-main" href="#ragnarok-ds-ultra" aria-label="Ragnarok DS: Ultra"></a>
+        <img src="ragnarok-ultra-v2.png" alt="">
         <div class="feat-box">
           <span class="pill">NDS</span>
           <h3>Ragnarok DS: Ultra – over 100 fixes, pets, a full bestiary and balance closer to the PC MMO</h3>
@@ -597,11 +597,11 @@
         <dl>
           <dt>Jogo original</dt><dd>Ragnarok DS (2008)</dd>
           <dt>Plataforma</dt><dd>Nintendo DS</dd>
-          <dt>Versão atual</dt><dd>v0.9.2.78</dd>
+          <dt>Versão atual</dt><dd>v0.9.2.79</dd>
           <dt>Idioma</dt><dd>Português (BR)</dd>
           <dt>Autor</dt><dd>GM</dd>
         </dl>
-        <a class="btn" href="https://github.com/retrogmgames/retrogmgames.github.io/releases/download/ragnarok-v0.9.2.78/Ragnarok_DS_Ultra_PT-BR.bps" target="_blank" rel="noopener">Baixar patch (.bps)</a>
+        <a class="btn" href="https://github.com/retrogmgames/retrogmgames.github.io/releases/download/ragnarok-v0.9.2.79/Ragnarok_DS_Ultra_PT-BR.bps" target="_blank" rel="noopener">Baixar patch (.bps)</a>
         <p class="dlc" data-asset="Ragnarok_DS_Ultra_PT-BR.bps">Downloads: <span>0</span></p>
       </aside>
     </div>
@@ -662,11 +662,11 @@
         <dl>
           <dt>Original game</dt><dd>Ragnarok DS (2008)</dd>
           <dt>Platform</dt><dd>Nintendo DS</dd>
-          <dt>Current version</dt><dd>v0.9.2.78</dd>
+          <dt>Current version</dt><dd>v0.9.2.79</dd>
           <dt>Language</dt><dd>English</dd>
           <dt>Author</dt><dd>GM</dd>
         </dl>
-        <a class="btn" href="https://github.com/retrogmgames/retrogmgames.github.io/releases/download/ragnarok-en-v0.9.2.78/Ragnarok_DS_Ultra_EN.bps" target="_blank" rel="noopener">Download patch (.bps)</a>
+        <a class="btn" href="https://github.com/retrogmgames/retrogmgames.github.io/releases/download/ragnarok-v0.9.2.79/Ragnarok_DS_Ultra_EN.bps" target="_blank" rel="noopener">Download patch (.bps)</a>
         <p class="dlc" data-asset="Ragnarok_DS_Ultra_EN.bps">Downloads: <span>0</span></p>
       </aside>
     </div>
@@ -1471,7 +1471,7 @@
       const items=[...t.children];
       for(let i=items.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [items[i],items[j]]=[items[j],items[i]]; }
       const rk=items.findIndex(c=>c.querySelector('a[href="#ragnarok-ds-ultra-en"]'));
-      if(rk>-1){ const [r]=items.splice(rk,1); items.splice(Math.min(2,items.length),0,r); }
+      if(rk>-1){ const [r]=items.splice(rk,1); items.splice(Math.min(1,items.length),0,r); }
       items.forEach(c=>t.appendChild(c));
       const step=()=>t.querySelector(".feat").getBoundingClientRect().width+18;
       const max=()=>t.scrollWidth-t.clientWidth;
