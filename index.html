@@ -150,6 +150,7 @@
   .side a.on .ic,.side a:hover .ic{background:var(--red);color:#000}
   .dlc{margin:8px 0 0;text-align:center;font:400 12px/1.5 "IBM Plex Mono",monospace;color:#6f6b63}
   .side .total{margin:14px 0 0;font:400 12px/1.5 "IBM Plex Mono",monospace;color:#6f6b63}
+  .side .total-dl{margin-top:2px}
   .tag.plat{background:#fff;color:#000;cursor:pointer;text-decoration:none}
   .tag.plat:hover{background:var(--red)}
   @media (max-width:820px){.side .total{width:100%;margin:0}.layout{grid-template-columns:1fr;gap:16px}.side{position:static;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.side h2{width:100%;margin:0}}
@@ -216,6 +217,7 @@
     <a href="#plat-n64" data-nav="plat-n64"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9c0-1.7 1.3-3 3-3h12c1.7 0 3 1.3 3 3v2c0 1.7-1.3 3-3 3h-2l-1.5 4h-5L8 14H6c-1.7 0-3-1.3-3-3z"/><path d="M7 9v2M6 10h2"/><circle cx="16" cy="9" r="1" fill="currentColor"/><circle cx="18" cy="11" r="1" fill="currentColor"/></svg></span>Nintendo 64</a>
     <a href="#plat-nes" data-nav="plat-nes"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 10v4M4 12h4"/><circle cx="16" cy="13" r="1.2" fill="currentColor"/><circle cx="19" cy="11.5" r="1.2" fill="currentColor"/></svg></span>NES</a>
       <p class="total">Games: <span class="tg"></span></p>
+      <p class="total total-dl">Downloads: <span class="tdl">0</span></p>
   </aside>
   <div class="content">
 
@@ -1420,12 +1422,13 @@
 </script>
 <script>
 (async()=>{try{
-  const els=[...document.querySelectorAll('.dlc[data-asset]')]; if(!els.length) return;
+  const els=[...document.querySelectorAll('.dlc[data-asset]')];
   const tot={}; let page=1;
   while(page<20){const r=await fetch('https://api.github.com/repos/retrogmgames/retrogmgames.github.io/releases?per_page=100&page='+page); if(!r.ok) break; const a=await r.json(); if(!a.length) break;
     for(const rel of a) for(const as of rel.assets||[]) tot[as.name]=(tot[as.name]||0)+as.download_count;
     if(a.length<100) break; page++;}
   for(const e of els){const n=tot[e.dataset.asset]; if(n!=null) e.querySelector('span').textContent=n.toLocaleString('pt-BR');}
+  const seen=new Set(els.map(e=>e.dataset.asset)); let sum=0; seen.forEach(a=>sum+=tot[a]||0); document.querySelectorAll('.tdl').forEach(e=>e.textContent=sum.toLocaleString('pt-BR'));
 }catch(e){}})();
 </script>
 </body>
