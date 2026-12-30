@@ -1699,6 +1699,7 @@
   }
   document.addEventListener("click", e=>{ const t=e.target.closest("[data-go]"); if(t){ e.preventDefault(); e.stopPropagation(); location.hash=t.dataset.go; } }, true);
   window.addEventListener("hashchange", route); route();
+  document.querySelector(".home-ic").addEventListener("click",e=>{ if(!location.hash||location.hash==="#home"){ e.preventDefault(); window.scrollTo(0,0); location.reload(); } });
   const modal = document.getElementById("modal");
   document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click", ()=>modal.classList.add("on")));
   modal.addEventListener("click", e=>{ if(e.target===modal || e.target.dataset.close!==undefined) modal.classList.remove("on"); });
